@@ -81,7 +81,7 @@ export const HOME_ABOUT = {
 
 export const HOME_PRESETS_BANNER = {
   title: "Edit your streets the way I edit mine.",
-  action: { label: "Get the presets", href: "/presets" },
+  action: { label: "Get the presets", href: "https://www.jakelambert.me/presets" },
   body: "Drag across the photos to compare the original with the finished edit.",
   // Placeholder: each "before" reuses the edited file with a CSS filter that fakes a flat,
   // ungraded look. Swap in real unedited exports and remove `filter` before launch.

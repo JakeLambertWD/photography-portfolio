@@ -2,7 +2,7 @@ export const NAVIGATION_LINKS = [
   { label: "portfolio", href: "/" },
   { label: "about", href: "/about" },
   { label: "gear", href: "/gear" },
-  { label: "presets", href: "/presets" },
+  { label: "presets", href: "https://www.jakelambert.me/presets" },
   { label: "collaborate", href: "/collaborate/request" },
   { label: "contact", href: "/contact" },
 ] as const;
@@ -18,5 +18,8 @@ export const FROSTED_GLASS_STYLE = {
   borderColor: "rgba(20, 20, 20, 0.3)",
 } as const;
 
-export const isNavigationLinkActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === href : pathname.startsWith(href);
+// Compares paths only, so full URLs (such as the presets link) still highlight on their page.
+export const isNavigationLinkActive = (pathname: string, href: string) => {
+  const hrefPath = new URL(href, "https://www.jakelambert.me").pathname;
+  return hrefPath === "/" ? pathname === hrefPath : pathname.startsWith(hrefPath);
+};
