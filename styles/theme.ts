@@ -1,5 +1,5 @@
 import { createTheme } from "@mantine/core";
-import { Bodoni_Moda, Lato, Poppins } from "next/font/google";
+import { Bodoni_Moda, Hanken_Grotesk, Lato, Poppins } from "next/font/google";
 
 export const DEFAULT_BLACK = "#181818";
 export const PRIMARY_COLOR = "#e7ba3d";
@@ -20,6 +20,12 @@ const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+});
+
+// Grotesk used across the soft, warm-neutral home page.
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const theme = createTheme({
@@ -128,9 +134,27 @@ export const theme = createTheme({
     colors: {
       teal: "#5eb8b0",
       amber: "#d97706",
+      // Soft journal home page palette.
+      cream: "#efeee7",
+      ink: "#46412f",
+      clay: "#7b5e48",
+      paper: "#ffffff",
+      sand: "#d4d0c2",
+      sandLight: "#dcd8cb",
+      inkMuted: "#5e5847",
+      // Soft journal tokens that follow the Mantine colour scheme (light first, then dark).
+      // light-dark() reads the CSS color-scheme Mantine sets on <html>, so there is no flash on load.
+      journalBackground: "light-dark(#efeee7, #1b1a16)",
+      journalSurface: "light-dark(#ffffff, #26241f)",
+      journalText: "light-dark(#46412f, #ebe7dc)",
+      journalTextMuted: "light-dark(#5e5847, #a8a292)",
+      journalAccent: "light-dark(#7b5e48, #c9a688)",
+      journalOnAccent: "light-dark(#ffffff, #1b1a16)",
+      journalPlaceholder: "light-dark(#d4d0c2, #3a362e)",
     },
     fonts: {
       display: bodoniModa.style.fontFamily,
+      grotesk: hankenGrotesk.style.fontFamily,
     },
   },
 });
