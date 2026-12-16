@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Photography Portfolio",
+  title: "Jake Lambert Photography",
   description: "A photography portfolio.",
   // Stops iOS turning postcodes and place names into underlined address links.
   formatDetection: { telephone: false, address: false, email: false },
@@ -31,10 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <ColorSchemeScript defaultColorScheme="auto" />
+        <ColorSchemeScript defaultColorScheme="light" />
       </head>
       <body>
-        <MantineProvider theme={theme} defaultColorScheme="auto">
+        <MantineProvider theme={theme} defaultColorScheme="light">
           <TRPCProvider>{children}</TRPCProvider>
         </MantineProvider>
       </body>
